@@ -25,14 +25,7 @@
     --input-error-size: calc(var(--mantine-font-size-md) - calc(0.125rem* var(--mantine-scale)));
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --input-color-bd: var(--mantine-color-dark-4);
-        --input-color-bg: var(--mantine-color-dark-6);
-    }
-}
-
-@media screen and (max-device-width: 31.25em) {
+@media (max-width: 31.25em) {
     :root {
         --font-size: var(--mantine-font-size-xs, var(--mantine-font-size-xs, var(--mantine-font-size-sm)));
         --input-scale: calc(1.875rem* var(--mantine-scale));
@@ -67,8 +60,8 @@
 
 .pickphoneinput {
     --input-padding: calc(var(--input-height) / 3);
-    --input-height: calc(2.25rem* var(--mantine-scale));
-    font-size: var(--mantine-font-size-sm);
+    --input-height: calc(2.625rem * var(--mantine-scale));
+    font-size: var(--mantine-font-size-md);
     color: var(--input-color);
     width: 100%;
     height: var(--input-height);
@@ -77,9 +70,9 @@
     border-radius: var(--mantine-radius-default);
     border-width: 1px;
     border-style: solid;
-    border-color: var(--mantine-color-dark-4);
+    border-color: var(--mantine-color-gray-4);
     appearance: none;
-    background-color: var(--mantine-color-dark-6);
+    background-color: var(--mantine-color-white);
     padding-inline-start: calc(var(--input-padding)/2);
     padding-inline-end: calc(var(--input-padding)/2);
     cursor: pointer;
@@ -89,13 +82,6 @@
 .pickphoneinput:focus {
     border-color: var(--mantine-primary-color-filled);
     outline: none;
-}
-
-@media (prefers-color-scheme: light) {
-    .pickphoneinput {
-        border-color: var(--mantine-color-gray-4);
-        background-color: var(--mantine-color-white);
-    }
 }
 
 .table-label {

@@ -17,7 +17,7 @@ export function NotEligible() {
   }
   return (
     <Center>
-      <Paper w={mobile ? '100%' : '70%'}>
+      <Paper w='100%' withBorder={false} >
         <Stack p='xs' gap='xs' align='stretch' justify='center'>
           <Center mt='xs'>
             <Title order={3}>{getPhrase('Not Eligible')}</Title>

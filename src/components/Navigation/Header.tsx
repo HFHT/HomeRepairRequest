@@ -1,19 +1,14 @@
-import { useComputedColorScheme, AppShell, useMantineTheme, Title, Grid } from '@mantine/core';
-import { useMediaQuery } from '@mantine/hooks';
+import { AppShell, Box, Group, Title } from '@mantine/core';
 import Logo from '../../assets/Logo';
 import { Progress } from '..';
 
 export function Header() {
-  const computedColorScheme = useComputedColorScheme()
-  const theme = useMantineTheme()
-  const mobile = useMediaQuery(`(max-width: ${theme.breakpoints.sm})`)
-
   return (
-    <AppShell.Header>
-      <Grid grow justify='space-between' align='center' className={mobile ? 'pad-left pad-above' : 'pad-left-md pad-above-md'}>
-        <Grid.Col span={mobile ? 3 : 1}><div><Logo colorScheme={computedColorScheme} /></div></Grid.Col>
-        <Grid.Col span={mobile ? 7 : 9}><Title order={mobile ? 4 : 1} className='line-height-normal'>Home&nbsp;Repair Inquiry</Title></Grid.Col>
-      </Grid>
+    <AppShell.Header bg='habitatBlue.5' c='white' style={{ borderBottom: '4px solid var(--mantine-color-habitatGreen-5)' }}>
+      <Group h='100%' px={{ base: 'xs', sm: 'md' }} gap='sm' wrap='nowrap' align='center'>
+        <Box w={{ base: 90, sm: 140 }} style={{ flexShrink: 0 }}><Logo colorScheme='dark' /></Box>
+        <Title order={1} c='white' fz={{ base: 'h4', sm: 'h2' }} lh={1.2}>Home&nbsp;Repair Inquiry</Title>
+      </Group>
       <Progress steps={[]} />
     </AppShell.Header>
   );

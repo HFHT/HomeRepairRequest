@@ -18,7 +18,7 @@
     background-position: bottom right;
 }
 
-@media screen and (max-device-width: 31.25em) {
+@media (max-width: 31.25em) {
     .mantine-AppShell-main {
         background-image: url(https://hfhtdev.blob.core.windows.net/production/HOS_Form_Background_sm.png);
     }

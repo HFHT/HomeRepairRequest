@@ -18,7 +18,7 @@ export function GoogleAutocomplete({ placeholder = 'Address...', countries = ['u
   };
 
   return (
-    <div>
+    <div style={{ width: '100%' }}>
       <APILoader apiKey={import.meta.env.VITE_GOOGLE_APIKEY} solutionChannel="GMP_GCC_placepicker_v1" />
       <div className="google-container">
         <PlacePicker country={countries} placeholder={placeholder} onPlaceChange={handlePlaceChange} />

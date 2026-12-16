@@ -1,5 +1,6 @@
 .google-container {
-  width: 400px;
+  width: 100%;
+  max-width: 440px;
   display: flex;
   flex-direction: column;
   font-size: 1rem;
@@ -17,8 +18,3 @@
   font-size: 0.75rem;
 }
 
-@media screen and (max-device-width: 31.25em) {
-  .google-container {
-    width: 20em;
-  }
-}

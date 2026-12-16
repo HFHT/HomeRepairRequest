@@ -1,21 +1,20 @@
 import '@mantine/carousel/styles.css';
 import '@mantine/notifications/styles.css';
 import { Notifications, notifications } from '@mantine/notifications';
-import { AppShell, Box, Flex, Loader, LoadingOverlay, Text } from '@mantine/core';
-import { useContext, useState } from 'react';
+import { AppShell, Box, Container, Flex, Loader, LoadingOverlay, Text } from '@mantine/core';
+import { useContext } from 'react';
 import { useOnline } from './hooks';
 import { Header } from './components';
 import { MainContext } from './context/MainContext';
 import { Main } from './pages';
 
 export function App({ props }: any) {
-  const { mobile, isBusy } = useContext(MainContext);
+  const { isBusy } = useContext(MainContext);
 
   const isOnline = useOnline({
     online: [() => { notifications.show({ color: 'green', title: '🛜 Network Restored', message: 'You are back online! ' }) }],
     offline: [() => { notifications.show({ color: 'red', title: '❗ Network Error', message: 'Connection to the network has been lost! ' }) }]
   });
-  const [opened, setOpened] = useState(false)
 
   const Offline = () => (
     <>
@@ -29,9 +28,8 @@ export function App({ props }: any) {
   return (
     <div className="app" >
       <AppShell
-        header={{ height: mobile ? 50 : 75 }}
-        // navbar={{ width: 120, breakpoint: 'sm', collapsed: { mobile: !opened } }}
-        padding="sm"
+        header={{ height: { base: 84, sm: 100 } }}
+        padding={{ base: 'xs', sm: 'md' }}
       >
         <Header />
         <AppShell.Main>
@@ -39,14 +37,14 @@ export function App({ props }: any) {
           <Box pos='relative'>
             <LoadingOverlay visible={!isOnline} zIndex={1100} overlayProps={{ radius: "sm", blur: 2 }} loaderProps={{ children: <Offline /> }} />
             <LoadingOverlay visible={isBusy} zIndex={1000} overlayProps={{ radius: "sm", blur: 2 }} />
-            <Main />
+            <Container size='md' p={0}>
+              <Main />
+            </Container>
           </Box>
-        </AppShell.Main>
-        <AppShell.Footer zIndex={opened ? 'auto' : 201}>
-          <Flex justify="center">
-            <Text size="xs">Copyright<span>&copy;</span> Habitat for Humanity Tucson 2025</Text>
+          <Flex justify="center" mt='xl' pb='md'>
+            <Text size="xs" c='dimmed'>&copy; {new Date().getFullYear()} Habitat for Humanity Tucson</Text>
           </Flex>
-        </AppShell.Footer>
+        </AppShell.Main>
       </AppShell>
     </div>
   );

@@ -1,14 +1,17 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Button, Paper, Stack, Table, Text } from "@mantine/core";
 import { Question } from "../components";
 import { MainContext } from "../context/MainContext";
+import { scrollToFirstError } from "../utils";
 
 //Income
 export function Income() {
   const { dispatch, income, isEligible, hasAnswseredQuestions, destination, navigate, language, getPhrase } = useContext(MainContext);
 
+  const [showErrors, setShowErrors] = useState(false)
+
   const nextStep = () => {
-    if (!hasAnswseredQuestions(['Income'])) return
+    if (!hasAnswseredQuestions(['Income'])) { setShowErrors(true); scrollToFirstError(); return }
     dispatch({ type: 'Progress', payload: { label: getPhrase('Other'), color: 'cyan', size: 14 } })
     isEligible(['Income']) ? navigate('MilitarySenior') : navigate('NotEligible')
   }
@@ -22,10 +25,10 @@ export function Income() {
   if (destination !== 'Income') return <></>
   return (
     <Paper>
-      <Stack p='xs' gap='xs' align='stretch' justify='center'>
-        <Question questionKey='Income' show={true} />
+      <Stack p={{ base: 'xs', sm: 'md' }} gap='sm' align='stretch' justify='center'>
+        <Question questionKey='Income' show={true} showErrors={showErrors} />
         <Text size='sm'>{income?.IncomeDesc[language]}</Text>
-        <Table>
+        <Table striped withTableBorder>
           <Table.Thead>
             <Table.Tr>
               <Table.Th>{getPhrase('Family Size')}</Table.Th>
@@ -34,7 +37,7 @@ export function Income() {
           </Table.Thead>
           <Table.Tbody>{rows}</Table.Tbody>
         </Table>
-        <Button ml='xs' onClick={() => {
+        <Button size='lg' mt='md' mx='auto' w={{ base: '100%', sm: 240 }} onClick={() => {
           nextStep()
         }}>{getPhrase('Proceed')}</Button>
       </Stack>

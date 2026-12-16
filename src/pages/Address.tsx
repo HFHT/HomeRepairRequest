@@ -3,12 +3,13 @@ import { useContext, useEffect, useState } from "react";
 import { Button, Center, Paper, Stack, Text } from "@mantine/core";
 import { GoogleAutocomplete, Question } from "../components";
 import { MainContext } from "../context/MainContext";
-import { CONST_CITY, getAddressComponent } from "../utils";
+import { CONST_CITY, getAddressComponent, scrollToFirstError } from "../utils";
 import { GoogleAddressType } from "../types";
 
 export function Address({ props }: any) {
   const { dispatch, state, zipcodes, isEligible, hasAnswseredQuestions, destination, navigate, getPhrase, setInCity, mobile } = useContext(MainContext);
   const [address, setAddress] = useState<GoogleAddressType | undefined>()
+  const [showErrors, setShowErrors] = useState(false)
 
   const isInCounty = () => {
     if (address === undefined || address?.place === undefined) return false
@@ -25,11 +26,12 @@ export function Address({ props }: any) {
     return state.program === 'CHR' ? 'Critical Repair' : 'Minor Repair'
   }
   const nextStep = () => {
-    if (!address) return
+    if (!address) { setShowErrors(true); scrollToFirstError(); return }
     let q = ['Emergency', 'Partner']
+    if (state.program === 'MHR') q.push('Safe')
     if (isInCity()) q.push('City')
     if (isInCounty()) q.push('County')
-    if (!hasAnswseredQuestions(q)) return
+    if (!hasAnswseredQuestions(q)) { setShowErrors(true); scrollToFirstError(); return }
     dispatch({ type: 'Progress', payload: { label: getPhrase('Home'), color: 'cyan', size: 14 } })
     setInCity(getAddressComponent(address.place, 'locality') === CONST_CITY)
     isEligible(['Safe', 'County', 'Emergency', 'Partner']) ? navigate('HomeInfo') : navigate('NotEligible')
@@ -42,23 +44,24 @@ export function Address({ props }: any) {
   if (destination !== 'Address') return <></>
   return (
     <Paper >
-      <Stack p='xs' gap='xs' align='stretch' justify='center'>
+      <Stack p={{ base: 'xs', sm: 'md' }} gap='sm' align='stretch' justify='center'>
         <Center mt='xs'>
-          <Stack gap={0}>
-            <Text>Property Address</Text>
+          <Stack gap={4} w='100%' maw={440} data-error={showErrors && !address}>
+            <Text fw={600}>Property Address <Text span c='red'>*</Text></Text>
             <GoogleAutocomplete placeholder={`${getPhrase('Address')}...`}
               setAddress={(e: any) => {
                 setAddress(e)
                 dispatch({ type: 'address', payload: e })
               }} />
+            {showErrors && !address && <Text size='sm' c='red'>Please select your address from the list.</Text>}
           </Stack>
         </Center>
-        <Question questionKey='Safe' show={state.program === 'MHR' && (!(address === undefined || address?.place === undefined))} />
-        <Question questionKey='County' show={isInCounty()} />
-        <Question questionKey='City' show={isInCity()} />
-        <Question questionKey='Emergency' show={!(address === undefined || address?.place === undefined)} />
-        <Question questionKey='Partner' show={!(address === undefined || address?.place === undefined)} />
-        <Button onClick={() => {
+        <Question questionKey='Safe' show={state.program === 'MHR' && (!(address === undefined || address?.place === undefined))} showErrors={showErrors} />
+        <Question questionKey='County' show={isInCounty()} showErrors={showErrors} />
+        <Question questionKey='City' show={isInCity()} showErrors={showErrors} />
+        <Question questionKey='Emergency' show={!(address === undefined || address?.place === undefined)} showErrors={showErrors} />
+        <Question questionKey='Partner' show={!(address === undefined || address?.place === undefined)} showErrors={showErrors} />
+        <Button size='lg' mt='md' mx='auto' w={{ base: '100%', sm: 240 }} onClick={() => {
           nextStep()
         }}>{getPhrase('Proceed')}</Button>
       </Stack>

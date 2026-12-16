@@ -54,7 +54,7 @@ export function ThankYou() {
   }
   return (
     <Center>
-      <Paper w={mobile ? '100%' : '70%'}>
+      <Paper w='100%' withBorder={false} bg='transparent'>
         <Stack p='xs' gap='xs' align='stretch' justify='center'>
           {/* <Center>
             <Title order={3}>Thank You</Title>
