@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { Button, Paper, Stack, Table, Text } from "@mantine/core";
-import { Question } from "../components";
+import { ActionButtons, Question } from "../components";
 import { MainContext } from "../context/MainContext";
 import { scrollToFirstError } from "../utils";
 
@@ -12,7 +12,7 @@ export function Income() {
 
   const nextStep = () => {
     if (!hasAnswseredQuestions(['Income'])) { setShowErrors(true); scrollToFirstError(); return }
-    dispatch({ type: 'Progress', payload: { label: getPhrase('Other'), color: 'cyan', size: 14 } })
+    dispatch({ type: 'Progress', payload: { label: getPhrase('Other'), color: 'habitatGreen.6', size: 14 } })
     isEligible(['Income']) ? navigate('MilitarySenior') : navigate('NotEligible')
   }
 
@@ -37,9 +37,9 @@ export function Income() {
           </Table.Thead>
           <Table.Tbody>{rows}</Table.Tbody>
         </Table>
-        <Button size='lg' mt='md' mx='auto' w={{ base: '100%', sm: 240 }} onClick={() => {
+        <ActionButtons><Button size='lg' w={{ base: '100%', sm: 240 }} onClick={() => {
           nextStep()
-        }}>{getPhrase('Proceed')}</Button>
+        }}>{getPhrase('Proceed')}</Button></ActionButtons>
       </Stack>
     </Paper>
   )

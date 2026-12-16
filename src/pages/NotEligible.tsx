@@ -1,6 +1,7 @@
 import { Anchor, Button, Card, Center, List, Paper, Stack, Text, Title } from "@mantine/core";
 import { useContext, useEffect } from "react";
 import { MainContext } from "../context/MainContext";
+import { ActionButtons } from "../components";
 import { theProgram, uniqueKey } from "../utils";
 
 export function NotEligible() {
@@ -53,6 +54,7 @@ export function NotEligible() {
           <Text>
             Thank you for considering our programs, and we hope you find the right solution soon.
           </Text>
+          <ActionButtons />
         </Stack>
       </Paper>
     </Center>

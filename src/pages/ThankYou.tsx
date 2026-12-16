@@ -2,6 +2,7 @@ import { Fragment, useContext } from "react";
 import { MainContext } from "../context/MainContext";
 import { Anchor, Button, Center, Divider, Grid, List, Paper, Stack, Text, Title, TypographyStylesProvider } from "@mantine/core";
 import { useDownload } from "../hooks";
+import { ActionButtons } from "../components";
 
 export function ThankYou() {
   const { state, documents, destination, hasDownloads, thankYouHTML, otherResouceURL, mobile } = useContext(MainContext);

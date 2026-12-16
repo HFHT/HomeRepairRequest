@@ -24,3 +24,4 @@ functions/node_modules
 *.njsproj
 *.sln
 *.sw?
+install.cmd

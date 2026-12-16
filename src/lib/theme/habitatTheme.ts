@@ -2,40 +2,79 @@ import { createTheme, type MantineColorsTuple } from '@mantine/core';
 
 // Habitat for Humanity brand colors
 const habitatGreen: MantineColorsTuple = [
-  '#f0f9e8',
-  '#dcefcb',
-  '#bce198',
-  '#9ad362',
-  '#7dc736',
-  '#76bc21', // Habitat Green primary
-  '#65a319',
-  '#528713',
-  '#436c0f',
-  '#2f4d08'
+  '#ebf6ed',
+  '#d8ecda',
+  '#b0d9b5',
+  '#89c691',
+  '#61b36c',
+  '#3aa047', // Habitat Green primary
+  '#349040',
+  '#2e8039',
+  '#297032',
+  '#23602b'
 ];
 
 const habitatBlue: MantineColorsTuple = [
-  '#e6f0f7',
-  '#cce0ef',
-  '#99c1df',
-  '#66a2cf',
-  '#3383bf',
-  '#00457c', // Habitat Blue primary
-  '#003e70',
-  '#003364',
-  '#002948',
-  '#001f3c'
+  '#e6eaf0',
+  '#ccd5e2',
+  '#99acc4',
+  '#6682a7',
+  '#335989',
+  '#002f6c', // Habitat Blue primary
+  '#002a61',
+  '#002656',
+  '#00214c',
+  '#001c41'
+];
+
+const habitatBrightBlue: MantineColorsTuple = [
+  '#e6f5fa',
+  '#ccebf5',
+  '#99d6eb',
+  '#66c2e0',
+  '#33add6',
+  '#0099cc', // Habitat Bright Blue primary
+  '#008ab8',
+  '#007aa3',
+  '#006b8f',
+  '#005c7a'
+];
+
+const habitatBrightGreen: MantineColorsTuple = [
+  '#f9fbe6',
+  '#f3f7cc',
+  '#e7ef99',
+  '#dce666',
+  '#d0de33',
+  '#c4d600', // Habitat Bright Green primary
+  '#b0c100',
+  '#9dab00',
+  '#899600',
+  '#768000'
+];
+
+const habitatCoolGray: MantineColorsTuple = [
+  '#eeeeef',
+  '#dddede',
+  '#babbbd',
+  '#989a9c',
+  '#75787b',
+  '#53565a', // Habitat Cool Gray primary
+  '#4b4d51',
+  '#424548',
+  '#3a3c3f',
+  '#323436'
 ];
 
 const fontStack = '"Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif';
 
 export const habitatTheme = createTheme({
   primaryColor: 'habitatGreen',
-  // Brand green (#76bc21) fails WCAG AA with white text, so filled
-  // components use the darker shade 7 (#528713, ~5:1).
+  // Brand green (#3aa047) fails WCAG AA with white text, so filled
+  // components use the darker shade 7 (#297032, ~6:1).
   primaryShade: 7,
   autoContrast: true,
-  colors: { habitatGreen, habitatBlue },
+  colors: { habitatGreen, habitatBlue, habitatBrightBlue, habitatBrightGreen, habitatCoolGray },
   white: '#ffffff',
   black: '#1f2933',
   fontFamily: fontStack,

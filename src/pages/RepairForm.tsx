@@ -4,6 +4,7 @@ import { useContext, useState } from "react";
 import { dateFormat, isEmail, isPhone } from "../utils";
 import { FormOtherType } from "../types";
 import { useSaveForm } from "../hooks";
+import { ActionButtons } from "../components";
 import { MainContext } from "../context/MainContext";
 import PhoneInput from "react-phone-input-2";
 
@@ -136,7 +137,7 @@ export function RepairForm() {
                   ))}
                 </Stack>
               </div>
-              <Button size='lg' mt='md' mb='xs' mx='auto' w={{ base: '100%', sm: 320 }} className='white-space-normal' onClick={() => handleSave()}>{getPhrase('Submit Home Repair Inquiry')}</Button>
+              <ActionButtons><Button size='lg' w={{ base: '100%', sm: 320 }} className='white-space-normal' onClick={() => handleSave()}>{getPhrase('Submit Home Repair Inquiry')}</Button></ActionButtons>
             </Stack>
           </Paper>
         </Box>

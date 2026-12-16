@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { scrollToFirstError } from "../utils";
 import { Button, Checkbox, Paper, Space, Stack, Table, Text, TextInput } from "@mantine/core";
+import { ActionButtons } from "../components";
 import { MainContext } from "../context/MainContext";
 
 //Type of repairs
@@ -57,9 +58,9 @@ export function Repairs() {
           onChange={(e) => dispatch({ type: 'selectedRepairsDesc', payload: e.target.value })}
         />
         <Space h='md' />
-        <Button size='lg' mt='md' mx='auto' w={{ base: '100%', sm: 240 }} onClick={() => {
+        <ActionButtons><Button size='lg' w={{ base: '100%', sm: 240 }} onClick={() => {
           nextStep()
-        }}>{getPhrase('Proceed')}</Button>
+        }}>{getPhrase('Proceed')}</Button></ActionButtons>
       </Stack>
     </Paper>
   )

@@ -42,7 +42,7 @@ export function App({ props }: any) {
             </Container>
           </Box>
           <Flex justify="center" mt='xl' pb='md'>
-            <Text size="xs" c='dimmed'>&copy; {new Date().getFullYear()} Habitat for Humanity Tucson</Text>
+            <Text size="xs" >&copy; {new Date().getFullYear()} Habitat for Humanity Tucson&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Registered 501(c)(3) Charity</Text>
           </Flex>
         </AppShell.Main>
       </AppShell>

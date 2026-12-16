@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { scrollToFirstError } from "../utils";
 import { Badge, Box, Button, Card, Center, Divider, Group, LoadingOverlay, Paper, Space, Stack, Text, Title } from "@mantine/core";
-import { Question } from "../components";
+import { ActionButtons, Question } from "../components";
 import { CONST_MAX_LIEN, RepairProgramsType, useEligibility } from "../hooks";
 
 //--Eligible Home Repair Programs
@@ -53,7 +53,7 @@ export function Eligibility() {
           {rows()}
           <Space h='md' />
           <Question questionKey='Lien' show={eligiblePrograms.lien !== CONST_MAX_LIEN} showErrors={showErrors} />
-          <Button size='lg' mt='md' mx='auto' w={{ base: '100%', sm: 240 }} onClick={() => nextStep()}>{getPhrase('Proceed')}</Button>
+          <ActionButtons><Button size='lg' w={{ base: '100%', sm: 240 }} onClick={() => nextStep()}>{getPhrase('Proceed')}</Button></ActionButtons>
         </Stack>
       </Paper>
     </Box>

@@ -1,7 +1,7 @@
 //Address
 import { useContext, useEffect, useState } from "react";
 import { Button, Center, Paper, Stack, Text } from "@mantine/core";
-import { GoogleAutocomplete, Question } from "../components";
+import { ActionButtons, GoogleAutocomplete, Question } from "../components";
 import { MainContext } from "../context/MainContext";
 import { CONST_CITY, getAddressComponent, scrollToFirstError } from "../utils";
 import { GoogleAddressType } from "../types";
@@ -32,7 +32,7 @@ export function Address({ props }: any) {
     if (isInCity()) q.push('City')
     if (isInCounty()) q.push('County')
     if (!hasAnswseredQuestions(q)) { setShowErrors(true); scrollToFirstError(); return }
-    dispatch({ type: 'Progress', payload: { label: getPhrase('Home'), color: 'cyan', size: 14 } })
+    dispatch({ type: 'Progress', payload: { label: getPhrase('Home'), color: 'habitatGreen.6', size: 14 } })
     setInCity(getAddressComponent(address.place, 'locality') === CONST_CITY)
     isEligible(['Safe', 'County', 'Emergency', 'Partner']) ? navigate('HomeInfo') : navigate('NotEligible')
   }
@@ -61,9 +61,9 @@ export function Address({ props }: any) {
         <Question questionKey='City' show={isInCity()} showErrors={showErrors} />
         <Question questionKey='Emergency' show={!(address === undefined || address?.place === undefined)} showErrors={showErrors} />
         <Question questionKey='Partner' show={!(address === undefined || address?.place === undefined)} showErrors={showErrors} />
-        <Button size='lg' mt='md' mx='auto' w={{ base: '100%', sm: 240 }} onClick={() => {
+        <ActionButtons><Button size='lg' w={{ base: '100%', sm: 240 }} onClick={() => {
           nextStep()
-        }}>{getPhrase('Proceed')}</Button>
+        }}>{getPhrase('Proceed')}</Button></ActionButtons>
       </Stack>
     </Paper>
   )

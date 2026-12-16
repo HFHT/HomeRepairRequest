@@ -12,14 +12,15 @@
 
 .mantine-AppShell-main {
     width: 100%;
-    background-image: url(https://hfhtdev.blob.core.windows.net/production/HOS_Form_Background_lg.png);
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: bottom right;
 }
 
-@media (max-width: 31.25em) {
-    .mantine-AppShell-main {
-        background-image: url(https://hfhtdev.blob.core.windows.net/production/HOS_Form_Background_sm.png);
+@media (min-width: 62em) {
+    .mantine-Progress-root {
+        height: 2.25rem !important;
+    }
+
+    .mantine-Progress-label {
+        font-size: var(--mantine-font-size-lg) !important;
+        line-height: 1.4 !important; /* default line-height: 1 + overflow:hidden clips descenders */
     }
 }
