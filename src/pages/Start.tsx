@@ -37,8 +37,8 @@ export function Start({ props }: any) {
 
   const canProceed = (selectedProgram: 'CHR' | 'MHR') => {
     dispatch({ type: 'Program', payload: selectedProgram })
-    dispatch({ type: 'Progress', payload: { label: theProgram(selectedProgram, mobile), color: 'habitatGreen.6', size: 14 } })
-    dispatch({ type: 'Progress', payload: { label: getPhrase('Address'), color: 'habitatGreen.6', size: 14 } })
+    dispatch({ type: 'Progress', payload: { smallScreen: { label: theProgram(selectedProgram, mobile), size: 25, useCheckMark: false }, largeScreen: { label: theProgram(selectedProgram, mobile), size: 14 }, color: 'habitatGreen.6' } })
+    dispatch({ type: 'Progress', payload: { smallScreen: { label: getPhrase('Address'), size: 10, useCheckMark: true }, largeScreen: { label: getPhrase('Address'), size: 14 }, color: 'habitatGreen.6' } })
     return true
   }
   if (destination !== 'Start') return <></>
@@ -90,7 +90,7 @@ export function Start({ props }: any) {
           multi-generational households and single-parent families. We <b>do not</b> provide emergency repairs. Habitat is an equal housing opportunity provider.
         </Text>
       </Paper>
-      
+
     </>
   )
 }

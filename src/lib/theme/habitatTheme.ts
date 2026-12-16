@@ -66,6 +66,45 @@ const habitatCoolGray: MantineColorsTuple = [
   '#323436'
 ];
 
+const habitatOrange: MantineColorsTuple = [
+  '#fcefe9',
+  '#fadfd3',
+  '#f5bea8',
+  '#ef9e7c',
+  '#ea7d51',
+  '#e55d25', // Habitat Orange primary
+  '#ce5421',
+  '#b74a1e',
+  '#a0411a',
+  '#893816'
+];
+
+const habitatRed: MantineColorsTuple = [
+  '#f6ebeb',
+  '#edd6d8',
+  '#dbaeb0',
+  '#c88589',
+  '#b65d61',
+  '#a4343a', // Habitat Red primary
+  '#942f34',
+  '#832a2e',
+  '#732429',
+  '#621f23'
+];
+
+const habitatYellow: MantineColorsTuple = [
+  '#fffae6',
+  '#fff6cc',
+  '#ffed99',
+  '#ffe366',
+  '#ffda33',
+  '#ffd100', // Habitat Yellow primary
+  '#e6bc00',
+  '#cca700',
+  '#b39200',
+  '#997d00'
+];
+
 const fontStack = '"Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif';
 
 export const habitatTheme = createTheme({
@@ -74,7 +113,12 @@ export const habitatTheme = createTheme({
   // components use the darker shade 7 (#297032, ~6:1).
   primaryShade: 7,
   autoContrast: true,
-  colors: { habitatGreen, habitatBlue, habitatBrightBlue, habitatBrightGreen, habitatCoolGray },
+  colors: { habitatGreen, habitatBlue, habitatBrightBlue, habitatBrightGreen,
+    habitatCoolGray,
+    habitatOrange,
+    habitatRed,
+    habitatYellow
+  },
   white: '#ffffff',
   black: '#1f2933',
   fontFamily: fontStack,

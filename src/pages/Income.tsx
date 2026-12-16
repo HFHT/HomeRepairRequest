@@ -12,7 +12,7 @@ export function Income() {
 
   const nextStep = () => {
     if (!hasAnswseredQuestions(['Income'])) { setShowErrors(true); scrollToFirstError(); return }
-    dispatch({ type: 'Progress', payload: { label: getPhrase('Other'), color: 'habitatGreen.6', size: 14 } })
+    dispatch({ type: 'Progress', payload: { smallScreen: { label: getPhrase('Other'), size: 10, useCheckMark: true }, largeScreen: { label: getPhrase('Other'), size: 14 }, color: 'habitatGreen.6' } })
     isEligible(['Income']) ? navigate('MilitarySenior') : navigate('NotEligible')
   }
 

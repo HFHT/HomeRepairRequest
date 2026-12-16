@@ -75,8 +75,8 @@ export function useEligibility() {
     useEffect(() => {
         if (destination !== 'Eligibility' || progressAlreadySet) return
         setProgressAlreadySet(true)
-        // console.log(destination, eligiblePrograms)
-        dispatch({ type: 'Progress', payload: { label: eligiblePrograms.title, color: eligiblePrograms.color, size: 16 } })
+        console.log(destination, eligiblePrograms)
+        dispatch({ type: 'Progress', payload: { smallScreen: { label: eligiblePrograms.title, size: 25, useCheckMark: false }, largeScreen: { label: eligiblePrograms.title, size: 16 }, color: eligiblePrograms.color } })
         dispatch({ type: 'EligiblePrograms', payload: eligiblePrograms.programs })
         if (eligiblePrograms.programs.length === 0) {
             dispatch({ type: 'notEligibleReason', payload: [{ title: CONST_NO_PROGRAMS, altPgm: undefined }] })

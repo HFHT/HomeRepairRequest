@@ -14,7 +14,7 @@ export function MilitarySenior() {
 
   const nextStep = () => {
     if (!hasAnswseredQuestions(['Vet', 'Over55'])) { setShowErrors(true); scrollToFirstError(); return }
-    dispatch({ type: 'Progress', payload: { label: getPhrase('Repairs'), color: 'habitatGreen.6', size: 14 } })
+    dispatch({ type: 'Progress', payload: { smallScreen: { label: getPhrase('Repairs'), size: 10, useCheckMark: true }, largeScreen: { label: getPhrase('Repairs'), size: 14 }, color: 'habitatGreen.6' } })
     isEligible(['Vet', 'Over55']) ? navigate('Repairs') : navigate('NotEligible')
   }
   if (destination !== 'MilitarySenior') return <></>

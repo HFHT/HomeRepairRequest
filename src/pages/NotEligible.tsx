@@ -8,7 +8,7 @@ export function NotEligible() {
   const { state, dispatch, mobile, otherResouceURL, destination, getPhrase, navigate } = useContext(MainContext);
   useEffect(() => {
     if (destination !== 'NotEligible') return
-    dispatch({ type: 'ProgressReset', payload: { label: getPhrase('Not Eligible'), color: 'red', size: 100 } })
+    dispatch({ type: 'ProgressReset', payload: { smallScreen: { label: '', size: 100, useCheckMark: false }, largeScreen: { label: '', size: 100 }, color: 'red' } })
   }, [destination])
 
   if (destination !== 'NotEligible') return <></>

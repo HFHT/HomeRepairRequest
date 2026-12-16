@@ -19,7 +19,7 @@ export function HomeInfo({ props }: any) {
     let q = ['OwnHome', 'haveIns', 'MfgHome']
     if (state.answers.MfgHome === 'yes') q.push('OwnLot')
     if (!hasAnswseredQuestions(q)) { setShowErrors(true); scrollToFirstError(); return }
-    dispatch({ type: 'Progress', payload: { label: getPhrase('Income'), color: 'habitatGreen.6', size: 14 } })
+    dispatch({ type: 'Progress', payload: { smallScreen: { label: getPhrase('Income'), size: 10, useCheckMark: true }, largeScreen: { label: getPhrase('Income'), size: 14 }, color: 'habitatGreen.6' } })
     isEligible(['OwnHome', 'haveIns', 'MfgHome', 'OwnLot']) ? navigate('Income') : navigate('NotEligible')
   }
   if (destination !== 'HomeInfo') return <></>

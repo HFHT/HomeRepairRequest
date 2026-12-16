@@ -32,7 +32,7 @@ export function Address({ props }: any) {
     if (isInCity()) q.push('City')
     if (isInCounty()) q.push('County')
     if (!hasAnswseredQuestions(q)) { setShowErrors(true); scrollToFirstError(); return }
-    dispatch({ type: 'Progress', payload: { label: getPhrase('Home'), color: 'habitatGreen.6', size: 14 } })
+    dispatch({ type: 'Progress', payload: { smallScreen: { label: getPhrase('Home'), size: 10, useCheckMark: true }, largeScreen: { label: getPhrase('Home'), size: 14 }, color: 'habitatGreen.6' } })
     setInCity(getAddressComponent(address.place, 'locality') === CONST_CITY)
     isEligible(['Safe', 'County', 'Emergency', 'Partner']) ? navigate('HomeInfo') : navigate('NotEligible')
   }

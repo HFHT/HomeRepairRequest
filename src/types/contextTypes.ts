@@ -33,7 +33,7 @@ export type MainContextStateType = {
     notEligibleReason: { title: string, altPgm: string | undefined }[],
     eligiblePrograms: RepairProgramsType[],
     program: 'CHR' | 'MHR' | undefined,
-    progressSteps: { label: string, color: string, size: number }[],
+    progressSteps: { smallScreen: { label: string, size: number, useCheckMark: boolean }, largeScreen: { label: string, size: number }, color: string }[],
     responses: {
         Emergency: boolean,
         Safe: boolean,
