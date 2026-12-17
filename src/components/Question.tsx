@@ -23,7 +23,7 @@ export const Question = ({ questionKey, show, showErrors = false }: QuestionType
           value={state.answers[questionKey] ?? null}
           error={hasError ? (language === 'es' ? 'Por favor seleccione Si o No.' : 'Please select Yes or No.') : undefined}
           label={theQuestion && theQuestion!.q[language]}
-          onChange={(v: string) => dispatch({ type: questionKey, payload: v })}
+          onChange={(v: string) => dispatch({ type: 'answer', payload: { key: questionKey, value: v } })}
         >
           <Group justify='flex-start' gap='xl' mt='sm' mb='xs'>
             <Radio value='yes' label={language === 'es' ? 'Si' : 'Yes'} />

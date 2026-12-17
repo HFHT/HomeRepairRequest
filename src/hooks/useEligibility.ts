@@ -2,7 +2,6 @@ import { useContext, useEffect, useMemo, useState } from "react"
 import { RepairProgramsType, useRepairPrograms } from "."
 import { MainContext } from "../context/MainContext";
 
-export const CONST_MAX_LIEN = 1000000
 const CONST_NO_PROGRAMS = 'Our current programs are for Veterans or Pima County residents outside the City of Tucson.'
 
 export function useEligibility() {
@@ -43,11 +42,6 @@ export function useEligibility() {
         // console.log(thePgm.Supplements.some(value => pgmList.includes(value)))
         return thePgm.Supplements.some(value => pgmList.includes(value))
     }
-    const hasLienRequirement = (thePgm: RepairProgramsType) => {
-        if (!thePgm.Lien) return CONST_MAX_LIEN
-        return thePgm.Lien
-    }
-
     const eligiblePrograms = useMemo(() => {
         if (!repairPrograms || repairPrograms.length === 0) return { title: getPhrase('Not Eligible'), color: 'red', programs: [] }
         console.log('eligiblePrograms-useMemo', repairPrograms)
@@ -55,21 +49,22 @@ export function useEligibility() {
         const primaryPgms = thePgms.filter((pgm) => pgm.Supplements.length === 0)
         const primaryPgmsName = primaryPgms.map((pgm) => pgm._id)
         const supplementalPgms = thePgms.filter((pgm) => isSupplemental(pgm, primaryPgmsName))
-        const lienRequired = thePgms.map((pgm) => hasLienRequirement(pgm))
-        const lienAmount = lienRequired.length > 0 ? Math.min(...lienRequired) : null
+        // Lien is { value, key }; the qualifying program with the highest lien value supplies the question key
+        const lienKey = thePgms.reduce<{ value: number, key: string } | undefined>(
+            (best, pgm) => pgm.Lien?.key && (!best || pgm.Lien.value > best.value) ? pgm.Lien : best, undefined)?.key
         // console.log(thePgms, primaryPgms, supplementalPgms, primaryPgmsName, lienAmount)
-        return { title: getPhrase(primaryPgms.length === 0 ? 'Not Eligible' : 'Eligible'), color: primaryPgms.length === 0 ? 'red' : 'green', lien: lienAmount, programs: [...primaryPgms, ...supplementalPgms] }
+        return { title: getPhrase(primaryPgms.length === 0 ? 'Not Eligible' : 'Eligible'), color: primaryPgms.length === 0 ? 'red' : 'green', lienKey, programs: [...primaryPgms, ...supplementalPgms] }
     }, [repairPrograms, state.answers, state.selectedRepairs])
 
     const canProceed = () => {
-        console.log('canProceed', eligiblePrograms.lien, state.answers.Lien)
-        if (eligiblePrograms.lien === CONST_MAX_LIEN) return 'RepairForm'
-        if (state.answers.Lien === 'no') {
-            const theReason = questions?.find((qf) => qf.key === 'Lien')
-            dispatch({ type: 'notEligibleReason', payload: [{ title: theReason?.d.en, altPgm: theReason?.altPgm }] })
+        const lienKey = eligiblePrograms.lienKey
+        if (!lienKey) return 'RepairForm'
+        if (state.answers[lienKey] === 'no') {
+            const theReason = questions?.find((qf) => qf.key === lienKey)
+            dispatch({ type: 'notEligibleReason', payload: [{ title: theReason?.r[language] ?? '', altPgm: theReason?.altPgm }] })
             return 'NotEligible'
         }
-        if (state.answers.Lien === 'yes') return 'RepairForm'
+        if (state.answers[lienKey] === 'yes') return 'RepairForm'
     }
 
     useEffect(() => {

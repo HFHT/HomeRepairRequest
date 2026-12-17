@@ -56,6 +56,7 @@ const reducer = (state: MainContextStateType, action: { type: string, payload: a
     console.log(action)
     switch (action.type) {
         case "reset": return { ...initialState }
+        case "answer": return { ...state, answers: { ...state.answers, [action.payload.key]: action.payload.value } }
         case "address": return { ...state, address: action.payload }
         case "County": return { ...state, answers: { ...state.answers, County: action.payload } }
         case "City": return { ...state, answers: { ...state.answers, City: action.payload } }

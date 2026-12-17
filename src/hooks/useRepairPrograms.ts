@@ -22,7 +22,7 @@ export type RepairProgramsType = {
     RepairTypes: string[],
     Qualifications: string[],
     Supplements: string[],
-    Lien: number | undefined
+    Lien: { value: number, key: string } | null | undefined
 }
 export type RepairProgramDownloadType = {
     title: string,
