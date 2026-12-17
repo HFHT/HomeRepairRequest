@@ -47,7 +47,8 @@ export type MainContextStateType = {
         eligible: boolean
     }
     selectedRepairs: string[],
-    selectedRepairsDesc: string
+    selectedRepairsDesc: string,
+    resetCount: number   // bumped by 'reset' so pages remount and drop their local state
 }
 export type MainContextProviderType = {
     children: string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | ReactFragment | ReactPortal | null | undefined,

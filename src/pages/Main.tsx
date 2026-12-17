@@ -1,4 +1,4 @@
-import { lazy, Suspense, useContext, useEffect, useState } from "react";
+import { Fragment, lazy, Suspense, useContext, useEffect, useState } from "react";
 import { Loader } from "@mantine/core";
 import { MainContext } from "../context/MainContext";
 // Start and Eligibility load with the app: Start is the first screen and Eligibility
@@ -17,16 +17,20 @@ const NotEligible = lazy(() => import("./NotEligible").then(m => ({ default: m.N
 const ThankYou = lazy(() => import("./ThankYou").then(m => ({ default: m.ThankYou })))
 
 export function Main() {
-    const { destination } = useContext(MainContext)
+    const { destination, state } = useContext(MainContext)
     // Once a page has been visited it stays mounted (each page hides itself when it is not the
     // destination), so its local state survives navigating away and back, as before.
     const [visited, setVisited] = useState<string[]>([destination])
     useEffect(() => {
         setVisited(v => v.includes(destination) ? v : [...v, destination])
     }, [destination])
+    // Restart Application: unmount every page so local component state (address, repair picks, ...) is cleared
+    useEffect(() => {
+        if (state.resetCount > 0) setVisited([])
+    }, [state.resetCount])
     const show = (page: string) => visited.includes(page) || destination === page
     return (
-        <>
+        <Fragment key={state.resetCount}>
             <Start />
             <Eligibility />
             <Suspense fallback={<Loader />}>
@@ -39,6 +43,6 @@ export function Main() {
                 {show('NotEligible') && <NotEligible />}
                 {show('ThankYou') && <ThankYou />}
             </Suspense>
-        </>
+        </Fragment>
     )
 }
