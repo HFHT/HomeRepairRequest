@@ -1,7 +1,9 @@
 //Address
 import { useContext, useEffect, useState } from "react";
 import { Button, Center, Paper, Stack, Text } from "@mantine/core";
-import { ActionButtons, GoogleAutocomplete, Question } from "../components";
+import { ActionButtons, Question } from "../components";
+// Imported directly (not via the components barrel) so the Google Places library stays in the Address chunk
+import { GoogleAutocomplete } from "../components/GoogleAutocomplete";
 import { MainContext } from "../context/MainContext";
 import { CONST_CITY, getAddressComponent, scrollToFirstError } from "../utils";
 import { GoogleAddressType } from "../types";

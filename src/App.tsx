@@ -1,4 +1,3 @@
-import '@mantine/carousel/styles.css';
 import '@mantine/notifications/styles.css';
 import { Notifications, notifications } from '@mantine/notifications';
 import { AppShell, Box, Container, Flex, Loader, LoadingOverlay, Text } from '@mantine/core';
