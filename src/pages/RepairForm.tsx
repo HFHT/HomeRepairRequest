@@ -91,6 +91,7 @@ export function RepairForm() {
                   {...form.getInputProps('maritalStatus')}
                   key={form.key('maritalStatus')}
                   label={getPhrase("What is your Marital Status?")}
+                  searchable
                   data={[
                     'Married',
                     'Widowed',
