@@ -43,7 +43,10 @@ export type DocumentsType = {
     inc: string[],
     exc: string[]
 }
+// A Program entry looks like { CHR: [...repairs], ThankYou: { Prepend, Append }, emailTemplate: '<Templates _id>' }
 export type RepairType = {
+    ThankYou?: ThankYouHTMLType,
+    emailTemplate?: string,
     [key: string]: any
 }
 
@@ -52,7 +55,6 @@ export function useQuestions() {
     const [phrases, setPhrases] = useState<PhrasesType | undefined>()
     const [income, setIncome] = useState<IncomeType | undefined>()
     const [otherResouceURL, setOtherResouceURL] = useState<string | undefined>(undefined)
-    const [thankYouHTML, setThankYouHTML] = useState<ThankYouHTMLType | undefined>(undefined)
     const [repairList, setRepairList] = useState<RepairsType | undefined>()
     const [isBusy, setIsBusy] = useState(false)
     const { showBoundary } = useErrorBoundary()
@@ -69,7 +71,6 @@ export function useQuestions() {
             setQuestions(response.Questions)
             setPhrases(response.PhrasesN)
             setIncome(response.Income)
-            setThankYouHTML(response.ThankYou)
             setRepairList(response.RepairList)
             setOtherResouceURL(response.OtherResourceURL)
             setIsBusy(false)
@@ -78,6 +79,6 @@ export function useQuestions() {
             showBoundary(error)
         }
     }
-    return [questions, phrases, income, thankYouHTML, repairList, otherResouceURL, fetchMongo, isBusy] as const
+    return [questions, phrases, income, repairList, otherResouceURL, fetchMongo, isBusy] as const
 
 }

@@ -40,6 +40,7 @@ export const MainContext = createContext<MainContexType>({
     zipcodes: [],
     income: undefined,
     thankYouHTML: undefined,
+    emailTemplate: undefined,
     repairList: undefined,
     documents: undefined,
     programRepairs: [],
@@ -89,7 +90,7 @@ export const MainContextProvider = (props: MainContextProviderType) => {
     const [destination, setDestination] = useState('Start')
     const params: MainContextParamType = useParams(['pgm', 'nosave', 'noemail', 'lang'])
     const [zipCodes, getZipCodes, isBusy] = useZipCodes()
-    const [questions, phrases, income, thankYouHTML, repairList, otherResouceURL, getQuestions, isBusyQ] = useQuestions()
+    const [questions, phrases, income, repairList, otherResouceURL, getQuestions, isBusyQ] = useQuestions()
     const [showExitPrompt, setShowExitPrompt] = useExitPrompt(false)
     const { fingerPrint } = useFingerPrint()
     const { visit, getVisit, putVisit, putWebHit } = useVisits()
@@ -140,6 +141,16 @@ export const MainContextProvider = (props: MainContextProviderType) => {
         console.log('programRepairs-useMemo', theRepairs)
         return theRepairs ? theRepairs[state.program] : []
 
+    }, [repairList, state.program])
+
+    const thankYouHTML = useMemo(() => {
+        if (!repairList || !state.program) return undefined
+        return repairList.Programs.find((p) => p.hasOwnProperty(state.program))?.ThankYou
+    }, [repairList, state.program])
+
+    const emailTemplate = useMemo(() => {
+        if (!repairList || !state.program) return undefined
+        return repairList.Programs.find((p) => p.hasOwnProperty(state.program))?.emailTemplate
     }, [repairList, state.program])
 
     const documents = useMemo(() => {
@@ -236,6 +247,7 @@ export const MainContextProvider = (props: MainContextProviderType) => {
             navigate: navigate,
             income: income,
             thankYouHTML: thankYouHTML,
+            emailTemplate: emailTemplate,
             language: theLanguage(),
             mobile: mobile,
             isBusy: isBusy || isBusyQ,

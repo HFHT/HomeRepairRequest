@@ -19,6 +19,7 @@ export type MainContexType = {
     programRepairs: RepairType[] | [],
     income: IncomeType | undefined,
     thankYouHTML: ThankYouHTMLType | undefined,
+    emailTemplate: string | undefined,
     destination: string,
     navigate: Function,
     language: 'en' | 'es',

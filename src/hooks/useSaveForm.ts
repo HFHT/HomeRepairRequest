@@ -6,7 +6,7 @@ import { MainContext } from "../context/MainContext";
 
 
 export function useSaveForm(noSave = false, callBack: () => void) {
-    const { state, documents, fingerPrint, language } = useContext(MainContext);
+    const { state, documents, fingerPrint, language, emailTemplate } = useContext(MainContext);
 
     const [isBusy, setIsBusy] = useState(false)
     const { showBoundary } = useErrorBoundary()
@@ -16,6 +16,11 @@ export function useSaveForm(noSave = false, callBack: () => void) {
         console.log('useSaveForm', values, state, language)
         setIsBusy(true)
         try {
+            if (!emailTemplate) {
+                showBoundary({ message: `Email template is not defined for program '${state.program}'.` })
+                setIsBusy(false)
+                return
+            }
             // send email (fire and forget)
             if (state.address !== undefined) {
                 sendEmail({
@@ -24,7 +29,7 @@ export function useSaveForm(noSave = false, callBack: () => void) {
                     // noSend: false,
                     noSend: false,
                     template: {
-                        db: 'HomeRepairApp', collection: 'Templates', template: 'HomeRepairInquiry'
+                        db: 'HomeRepairApp', collection: 'Templates', template: emailTemplate
                     },
                     replace: {
                         DATE: values.date, TIME: '', NAME: `${values.firstName} ${values.lastName}`,

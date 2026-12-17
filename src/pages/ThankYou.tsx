@@ -9,12 +9,13 @@ export function ThankYou() {
   const { error, downloadFile } = useDownload();
 
   if (destination !== 'ThankYou') return <></>
-  if (!thankYouHTML) return
-  <>
-    <h3>Something unexpected happened!</h3>
-    <p>Please let us know that a failure to fetch the Thank You statements has happened by sending an email to:</p>
-    <p>ITSupport@habitattucson.org</p>
-  </>
+  if (!thankYouHTML) return (
+    <>
+      <h3>Something unexpected happened!</h3>
+      <p>Please let us know that a failure to fetch the Thank You statements has happened by sending an email to:</p>
+      <p>ITSupport@habitattucson.org</p>
+    </>
+  )
   const doDownload = (filename: string, url: string) => {
     downloadFile(filename, url)
   }
