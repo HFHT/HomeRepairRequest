@@ -48,7 +48,7 @@ export function Start({ props }: any) {
         <Title>Home Repair Inquiry</Title>
         <Text>
           The home repair program ensures our neighbors live in safe, decent homes and restores dignity and hope to the
-          community. If selected you will work side-by-side with our staff and volunteers.
+          community. If selected you will work side-by-side with our staff and volunteers. We <b>do not</b> provide emergency repairs.
         </Text>
       </Paper>
       <SimpleGrid cols={{ base: 1, sm: state.program === undefined ? 2 : 1 }} spacing='md' mt='lg'>
@@ -87,7 +87,7 @@ export function Start({ props }: any) {
       <Paper shadow='md' radius='md' p='sm' c='black' bg='habitatCoolGray.1'>
         <Text size='xs'>
           We accept applicants whose homes need repair — individuals, seniors, people with disabilities, U.S. veterans,
-          multi-generational households and single-parent families. We <b>do not</b> provide emergency repairs. Habitat is an equal housing opportunity provider.
+          multi-generational households and single-parent families. Habitat is an equal housing opportunity provider.
         </Text>
       </Paper>
 

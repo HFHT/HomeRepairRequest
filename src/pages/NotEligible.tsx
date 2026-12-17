@@ -1,4 +1,4 @@
-import { Anchor, Button, Card, Center, List, Paper, Stack, Text, Title } from "@mantine/core";
+import { Button, Card, Center, List, Paper, Stack, Text, Title } from "@mantine/core";
 import { useContext, useEffect } from "react";
 import { MainContext } from "../context/MainContext";
 import { ActionButtons } from "../components";
@@ -49,8 +49,12 @@ export function NotEligible() {
           }
           <Text>
             To assist you further, we have provided a link to programs offered by other businesses that might better meet your needs.
-            You can explore these options here: <Anchor href={otherResouceURL} target='_blank'>Other Resources</Anchor>.
+            You can explore these options using the button below.
           </Text>
+          <Button component='a' href={otherResouceURL} target='_blank' rel='noopener noreferrer'
+            size='lg' color='habitatGreen' fullWidth rightSection={<span aria-hidden>↗</span>}>
+            Other Resources
+          </Button>
           <Text>
             Thank you for considering our programs, and we hope you find the right solution soon.
           </Text>

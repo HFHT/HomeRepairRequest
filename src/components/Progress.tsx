@@ -13,7 +13,7 @@ export function Progress({ steps }: ProgressType) {
     // Small screens (below Mantine's 'sm' breakpoint, 48em)
     const small = useMediaQuery('(max-width: 47.99em)', false, { getInitialValueInEffect: false })
     // Before any step is recorded (the Start page) show a single full-width "Begin Submission" bar.
-    const beginLabel = getPhrase('Begin Submission') || 'Begin Submission'
+    const beginLabel = ''
     const beginStep: StepType = {
         smallScreen: { label: beginLabel, size: 100, useCheckMark: false },
         largeScreen: { label: beginLabel, size: 100 },
