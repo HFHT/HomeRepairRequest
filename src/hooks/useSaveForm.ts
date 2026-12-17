@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { createMongoItem, legacyDBCreate, sendEmail } from "../services";
-import { dateFormat, getAddressComponent, uniqueKey } from "../utils";
+import { dateFormat, getAddressComponent, isEmail, uniqueKey } from "../utils";
 import { useErrorBoundary } from "react-error-boundary";
 import { MainContext } from "../context/MainContext";
 
@@ -16,14 +16,16 @@ export function useSaveForm(noSave = false, callBack: () => void) {
         console.log('useSaveForm', values, state, language)
         setIsBusy(true)
         try {
-            if (!emailTemplate) {
+            // Email is optional; only require a template when a confirmation will actually be sent.
+            const hasEmail = isEmail(values.email ?? '')
+            if (hasEmail && !emailTemplate) {
                 showBoundary({ message: `Email template is not defined for program '${state.program}'.` })
                 setIsBusy(false)
                 return
             }
-            // send email (fire and forget)
             if (state.address !== undefined) {
-                sendEmail({
+                // send email (fire and forget)
+                if (hasEmail && emailTemplate) sendEmail({
                     to: values.email,
                     subject: 'Habitat for Humanity Tucson, Home Repair Inquiry.',
                     // noSend: false,

@@ -1,6 +1,7 @@
-import { Box, Button, Center, Grid, Input, LoadingOverlay, NumberInput, Paper, Select, Stack, Text, TextInput, Title } from "@mantine/core";
+import { Box, Button, Center, Grid, Group, Input, LoadingOverlay, Modal, NumberInput, Paper, Select, Stack, Text, TextInput, Title } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { useContext, useState } from "react";
+import { useDisclosure } from "@mantine/hooks";
 import { dateFormat, isEmail, isPhone } from "../utils";
 import { FormOtherType } from "../types";
 import { useSaveForm } from "../hooks";
@@ -17,12 +18,14 @@ export function RepairForm() {
   const [phone, setPhone] = useState<string>('')
   const [isPhoneValid, setIsPhoneValid] = useState(false)
   const [hasPhoneError, setHasPhoneError] = useState(false)
+  const [noEmailOpened, { open: openNoEmail, close: closeNoEmail }] = useDisclosure(false)
   const [others, setOthers] = useState<FormOtherType[]>(Array.from({ length: CONST_MAX_OTHERS }, () => ({ name: '', age: 0, relationship: '' })))
   const form = useForm({
     mode: 'uncontrolled',
     initialValues: { address: state.address?.formatted, mailAddress: '', date: dateFormat(null), phone: '+1', firstName: '', lastName: '', email: '', maritalStatus: '', others: [{}] },
     validate: {
-      email: (v) => isEmail(v) ? null : 'Please Provide an eMail.',
+      // Email is optional, but if one is entered it must be valid.
+      email: (v) => (v.trim() === '' || isEmail(v)) ? null : 'Please provide a valid eMail.',
       firstName: (v) => v.length > 2 ? null : 'Please provide a First Name.',
       lastName: (v) => v.length > 2 ? null : 'Please provide a Last Name.',
       maritalStatus: (v) => v.length > 0 ? null : 'Please provide your marital status.'
@@ -39,6 +42,12 @@ export function RepairForm() {
     setHasPhoneError(!isPhone(phone))
     console.log(form.isValid(), form.errors)
     if (!form.isValid()) return
+    // Warn when no email was given; the applicant can go back and add one or continue without.
+    if (form.getValues().email.trim() === '') { openNoEmail(); return }
+    doSave()
+  }
+
+  const doSave = () => {
     // setFormValues({ ...form.getValues(), phone: phone, others: others })
     dispatch({ type: 'Submit', payload: true })
     saveForm({ ...form.getValues(), phone: phone, others: others.filter((of) => of.name !== '') })
@@ -66,7 +75,7 @@ export function RepairForm() {
                 <TextInput
                   {...form.getInputProps('email')}
                   key={form.key('email')}
-                  label="Email"
+                  label="Email (optional)"
                   placeholder="handle@xyz.com"
                 />
                 <Grid >
@@ -139,6 +148,16 @@ export function RepairForm() {
                 </Stack>
               </div>
               <ActionButtons><Button size='lg' w={{ base: '100%', sm: 320 }} className='white-space-normal' onClick={() => handleSave()}>{getPhrase('Submit Home Repair Inquiry')}</Button></ActionButtons>
+              <Modal opened={noEmailOpened} onClose={closeNoEmail} title='No email address provided' centered>
+                <Text>
+                  Without an email address we cannot send you a confirmation of your inquiry.
+                  Would you like to go back and add one, or continue without?
+                </Text>
+                <Group justify='flex-end' mt='lg'>
+                  <Button variant='outline' color='habitatGreen' onClick={closeNoEmail}>Add Email</Button>
+                  <Button variant='outline' color='habitatRed' onClick={() => { closeNoEmail(); doSave() }}>Continue without Email</Button>
+                </Group>
+              </Modal>
             </Stack>
           </Paper>
         </Box>
