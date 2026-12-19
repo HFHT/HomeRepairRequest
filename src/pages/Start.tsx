@@ -77,7 +77,7 @@ export function Start({ props }: any) {
               'We cannot repair homes with safety, structural, electrical, plumbing, or water leak issues.',
               'If your home has these problems, you may want to look into the Critical Home Repair program.'
             ]}
-            items={['Exterior Paint', 'Fence Repair', 'General Yard Clean up', 'Gutter Repair', 'Tree trimming up to 10 feet']}
+            items={['Exterior Paint', 'Minor Fence Repair', 'General Yard Clean up', 'Gutter Repair', 'Tree trimming up to 10 feet']}
             buttonLabel='Select Minor Home Repair'
             onSelect={() => canProceed('MHR') && navigate('Address')}
           />
